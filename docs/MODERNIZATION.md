@@ -56,6 +56,8 @@ Later: `phase-1-bugs` was merged into `main` (`c7bc1fb`).
 
 2026-11-27: W10 is done and deployed (`ff13e2f`): a footer under every page with a button to eigenomar.com, opening a new tab. The CSP didn't change.
 
+2026-12-17: W11a's and W23's headings say `· done`: W11a was done by 2026-11-24 and W23's choice, made on 2026-11-13, left its work to W11, but neither heading said so.
+
 ## Status (2026-11-07)
 
 | Area | State |
@@ -416,7 +418,7 @@ A Worker can't start the CLI, so "Run now", run status and the run lock are drop
 - [ ] Inputs in the query string, so a what-if can be bookmarked.
 - [ ] When the Scenarios item (projection feature, "Later") lands, each scenario becomes its own set of inputs on a shared chart.
 
-### W23: What-if portfolios from the browser (owner's call)
+### W23: What-if portfolios from the browser (owner's call) · done
 
 Decided 2026-11-13: the second way, through W11. The owner wants every snapshot to be possible in the app, so the Worker fetches prices and the browser values the portfolio. A what-if portfolio is then a second trade list (W11's later items).
 
@@ -483,7 +485,7 @@ Split on 2026-11-25 by the owner, so each part is picked on its own: W11a is sli
 
 <a id="w11a"></a>
 
-#### W11a: The money math, prices from the Worker, and trades by hand
+#### W11a: The money math, prices from the Worker, and trades by hand · done
 
 Slices 1-3, done by 2026-11-24 and deployed in `0724797`.
 
