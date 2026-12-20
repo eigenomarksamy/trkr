@@ -384,6 +384,8 @@ A Worker can't start the CLI, so "Run now", run status and the run lock are drop
 
 1. **The latest snapshot without the file.** The scheduled job could upload each snapshot to R2 or KV behind Cloudflare Access, so a phone opens the latest one. That stores holdings at Cloudflare under the owner's account, and needs Access set up on the domain and an API token on the PC. Today the file is opened, as the decisions table's "getting the snapshot to a hosted app" says.
 
+   why: the Worker stores nothing and receives no portfolio data, so a phone can open the latest snapshot without the file only if holdings are stored online, and that is the owner's to allow.
+
    open
 
 <a id="w21"></a>
@@ -403,8 +405,12 @@ A Worker can't start the CLI, so "Run now", run status and the run lock are drop
 
 1. **Grouping holdings in allocation.** Whether allocation groups holdings, by currency, platform or exchange, beyond each holding's own share (X1, gap 2). trkr has no asset classes.
 
+   why: W21 charts each holding's share, and a trade can be grouped in more than one way while trkr has no asset classes to settle it, so the charts and the Holdings table can't be laid out until it is known whether there are groups, and by what.
+
    open
 2. **These charts in the static report.** Whether the CLI's static report reuses these charts, Phase 4's interactive-report item, instead of its PNGs.
+
+   why: the report is made of PNGs and the app's charts are drawn by a script, so reusing them means the report ships one too, and the charts have to be written to work outside the app. That is cheaper to know before W21 adds to them.
 
    open
 
@@ -457,6 +463,8 @@ Pricing a typed portfolio needs Yahoo, which the browser can't call (no CORS) an
 #### needs: one decision
 
 1. **The importer in the hosted app.** A TypeScript copy of each parser, or a Worker running Python.
+
+   why: the importer is planned in Python, and the hosted app has nowhere to run it. W8 can't start without choosing what trkr takes on: a second copy of every parser to keep in step, or a second kind of Worker to run.
 
    open
 
@@ -626,8 +634,12 @@ The gaps, each now an item in this plan:
 
 1. **The demo by default.** Whether the synthetic demo loads by default.
 
+   why: X3's done-when says the demo opens without a snapshot, and the landing page as built asks for a snapshot first and keeps the demo at `/?demo`, so either the landing page changes or that line goes.
+
    open
 2. **Which target capabilities stay.** Whether manual entry in the app, and dividends, deposits and withdrawals, stay target capabilities. W11's typed trades may answer the first. Drop from the target capabilities whatever doesn't stay.
+
+   why: X3's import, its duplicate check and its backup have to know every kind of record there is, and today trkr keeps only buys and sells. Keeping dividends, deposits and withdrawals means new kinds of record before X3 can finish.
 
    open
 
