@@ -1,7 +1,7 @@
 {
  "schema": "trkr-snapshot",
  "schema_version": 1,
- "generated_at": "2026-11-02T14:54:56",
+ "generated_at": "2026-12-23T10:19:57",
  "config": {
   "default_currency": "EUR",
   "history_variant": "lite",
@@ -22,12 +22,12 @@
     "symbol": "VWCE.DE",
     "exchange": "XETRA",
     "amount": 32.0,
-    "value": 5404.16015625,
+    "value": 5438.72021484375,
     "spending": 3384.8,
     "spending_percent": 75.7319293285452,
-    "profit_net": 2019.3601562499998,
-    "profit_percent": 59.659659544138485,
-    "current_price": 168.8800048828125,
+    "profit_net": 2053.92021484375,
+    "profit_percent": 60.68069649148398,
+    "current_price": 169.9600067138672,
     "break_even_price": 105.775,
     "price25": 132.21875,
     "price50": 158.66250000000002,
@@ -40,12 +40,12 @@
     "symbol": "AAPL",
     "exchange": "NASDAQ",
     "amount": 7.0,
-    "value": 2149.457274885477,
+    "value": 2235.1402439481517,
     "spending": 1084.6490553856609,
     "spending_percent": 24.26807067145479,
-    "profit_net": 1064.8082194998162,
-    "profit_percent": 98.1707598612355,
-    "current_price": 307.0653249836396,
+    "profit_net": 1150.4911885624908,
+    "profit_percent": 106.07036283762945,
+    "current_price": 319.30574913545024,
     "break_even_price": 154.94986505509442,
     "price25": 193.68733131886802,
     "price50": 232.42479758264165,
@@ -56,18 +56,18 @@
    }
   ],
   "total": {
-   "value": 7553.617431135477,
+   "value": 7673.860458791902,
    "spending": 4469.449055385661,
-   "profit_net": 3084.168375749816,
-   "profit_percent": 69.00556058544643,
+   "profit_net": 3204.4114034062404,
+   "profit_percent": 71.69589279790408,
    "realized_profit": 0,
-   "cash_out": 7175.936559578703,
-   "time_interval_days": 1337,
-   "time_interval_months": 44.56666666666667,
-   "time_interval_years": 3.663013698630137,
-   "avg_day_roi": 0.05161223678791805,
-   "avg_month_roi": 1.5483671036375415,
-   "avg_year_roi": 18.838466427590088
+   "cash_out": 7290.167435852306,
+   "time_interval_days": 1388,
+   "time_interval_months": 46.266666666666666,
+   "time_interval_years": 3.802739726027397,
+   "avg_day_roi": 0.05165410143941216,
+   "avg_month_roi": 1.5496230431823648,
+   "avg_year_roi": 18.853747025385438
   },
   "monthly_spending": [
    {
@@ -178,159 +178,159 @@
    },
    {
     "month": "2023-05",
-    "value": 1863.024560564827
+    "value": 1872.9263408711813
    },
    {
     "month": "2023-06",
-    "value": 1911.9598821447871
+    "value": 1922.3885305399017
    },
    {
     "month": "2023-07",
-    "value": 1870.8986122272509
+    "value": 1880.5868990444906
    },
    {
     "month": "2023-08",
-    "value": 1930.224710112987
+    "value": 1939.5914048068917
    },
    {
     "month": "2023-09",
-    "value": 1851.3997581795556
+    "value": 1860.0314069744309
    },
    {
     "month": "2023-10",
-    "value": 1857.3653360917233
+    "value": 1866.1459203350823
    },
    {
     "month": "2023-11",
-    "value": 1943.1395600165597
+    "value": 1951.5968568977514
    },
    {
     "month": "2023-12",
-    "value": 1973.1435308902292
+    "value": 1981.5335634317016
    },
    {
     "month": "2024-01",
-    "value": 3128.9893330791674
+    "value": 3137.2736112452694
    },
    {
     "month": "2024-02",
-    "value": 3185.965300449723
+    "value": 3193.1068131725697
    },
    {
     "month": "2024-03",
-    "value": 3544.424903400084
+    "value": 3554.6970796103433
    },
    {
     "month": "2024-04",
-    "value": 3575.906510171146
+    "value": 3586.919990753464
    },
    {
     "month": "2024-05",
-    "value": 3637.782040613587
+    "value": 3647.8134305477142
    },
    {
     "month": "2024-06",
-    "value": 4493.402216547034
+    "value": 4504.5315975570265
    },
    {
     "month": "2024-07",
-    "value": 4369.45824300493
+    "value": 4380.862811106113
    },
    {
     "month": "2024-08",
-    "value": 4553.331645245624
+    "value": 4563.6358877420425
    },
    {
     "month": "2024-09",
-    "value": 4646.929726125845
+    "value": 4657.208361846542
    },
    {
     "month": "2024-10",
-    "value": 4654.276440582427
+    "value": 4664.4719738592685
    },
    {
     "month": "2024-11",
-    "value": 5191.91185798385
+    "value": 5203.224042880792
    },
    {
     "month": "2024-12",
-    "value": 5291.1436444986875
+    "value": 5303.042801392899
    },
    {
     "month": "2025-01",
-    "value": 5331.750390309258
+    "value": 5343.234844207764
    },
    {
     "month": "2025-02",
-    "value": 5967.02243788134
+    "value": 5976.991496244904
    },
    {
     "month": "2025-03",
-    "value": 4901.259426931125
+    "value": 4908.613634514171
    },
    {
     "month": "2025-04",
-    "value": 5236.417835021781
+    "value": 5244.19203367847
    },
    {
     "month": "2025-05",
-    "value": 5344.0441067533775
+    "value": 5350.00182611649
    },
    {
     "month": "2025-06",
-    "value": 5431.6858679568695
+    "value": 5437.7886643445445
    },
    {
     "month": "2025-07",
-    "value": 5441.1311471959625
+    "value": 5447.007392012754
    },
    {
     "month": "2025-08",
-    "value": 5720.737679999533
+    "value": 5725.8552716602935
    },
    {
     "month": "2025-09",
-    "value": 6065.568012288491
+    "value": 6071.228860021331
    },
    {
     "month": "2025-10",
-    "value": 6282.6879611477925
+    "value": 6288.692314034386
    },
    {
     "month": "2025-11",
-    "value": 6313.477289023662
+    "value": 6318.046363141932
    },
    {
     "month": "2025-12",
-    "value": 6257.152999314112
+    "value": 6261.542515965135
    },
    {
     "month": "2026-01",
-    "value": 6238.980987549938
+    "value": 6243.139796843378
    },
    {
     "month": "2026-02",
-    "value": 6356.111735487921
+    "value": 6358.8990265571265
    },
    {
     "month": "2026-03",
-    "value": 6183.701316231949
+    "value": 6186.470965600418
    },
    {
     "month": "2026-04",
-    "value": 6595.869135418958
+    "value": 6598.8479385540995
    },
    {
     "month": "2026-05",
-    "value": 7092.864434349402
+    "value": 7094.4786370342335
    },
    {
     "month": "2026-06",
-    "value": 7194.29962509205
+    "value": 7195.926400231234
    },
    {
     "month": "2026-07",
-    "value": 7087.231449296383
+    "value": 7088.846302244683
    },
    {
     "month": "2026-08",
@@ -346,7 +346,11 @@
    },
    {
     "month": "2026-11",
-    "value": 7553.617431135477
+    "value": 7641.386200190478
+   },
+   {
+    "month": "2026-12",
+    "value": null
    }
   ],
   "entry_points": {
@@ -626,173 +630,177 @@
     },
     {
      "date": "2026-11-01",
-     "close": 168.8800048828125
+     "close": 168.9600067138672
+    },
+    {
+     "date": "2026-12-01",
+     "close": null
     }
    ],
    "AAPL": [
     {
      "date": "2023-03-01",
-     "close": 149.2427683557289
+     "close": 151.67501166537295
     },
     {
      "date": "2023-04-01",
-     "close": 150.02931297470423
+     "close": 152.47443840861524
     },
     {
      "date": "2023-05-01",
-     "close": 166.20614471884346
+     "close": 168.68158979543205
     },
     {
      "date": "2023-06-01",
-     "close": 175.049960465396
+     "close": 177.65712256417464
     },
     {
      "date": "2023-07-01",
-     "close": 162.62466221208615
+     "close": 165.04673391639608
     },
     {
      "date": "2023-08-01",
-     "close": 173.13617935930142
+     "close": 175.4778530327776
     },
     {
      "date": "2023-09-01",
-     "close": 159.54994412252563
+     "close": 161.70785632124444
     },
     {
      "date": "2023-10-01",
-     "close": 162.30133310740348
+     "close": 164.49647916824324
     },
     {
      "date": "2023-11-01",
-     "close": 173.42488176439383
+     "close": 175.53920598469176
     },
     {
      "date": "2023-12-01",
-     "close": 172.04587722939323
+     "close": 174.14338536476134
     },
     {
      "date": "2024-01-01",
-     "close": 169.87735341139341
+     "close": 171.94842295291892
     },
     {
      "date": "2024-02-01",
-     "close": 163.7713200770304
+     "close": 165.55669825774203
     },
     {
      "date": "2024-03-01",
-     "close": 157.04415504259214
+     "close": 158.75618441096867
     },
     {
      "date": "2024-04-01",
-     "close": 168.37774162439018
+     "close": 170.2133217214432
     },
     {
      "date": "2024-05-01",
-     "close": 175.390352411021
+     "close": 177.06225073337555
     },
     {
      "date": "2024-06-01",
-     "close": 194.59036805121468
+     "close": 196.4452648862134
     },
     {
      "date": "2024-07-01",
-     "close": 199.4030556070229
+     "close": 201.30381695722008
     },
     {
      "date": "2024-08-01",
-     "close": 205.29862264713847
+     "close": 207.0159963965416
     },
     {
      "date": "2024-09-01",
-     "close": 204.78829455409596
+     "close": 206.50140050754544
     },
     {
      "date": "2024-10-01",
-     "close": 203.13274971010833
+     "close": 204.83200525624852
     },
     {
      "date": "2024-11-01",
-     "close": 222.68456055740262
+     "close": 224.3005869712515
     },
     {
      "date": "2024-12-01",
-     "close": 234.23764231189398
+     "close": 235.93752186820984
     },
     {
      "date": "2025-01-01",
-     "close": 226.0757676899666
+     "close": 227.71640396118164
     },
     {
      "date": "2025-02-01",
-     "close": 231.54031478662
+     "close": 232.96446598141483
     },
     {
      "date": "2025-03-01",
-     "close": 170.8084756106964
+     "close": 171.85907669398875
     },
     {
      "date": "2025-04-01",
-     "close": 180.56255065043297
+     "close": 181.67315045853138
     },
     {
      "date": "2025-05-01",
-     "close": 176.09774906744678
+     "close": 176.94885183360566
     },
     {
      "date": "2025-06-01",
-     "close": 180.38941528848136
+     "close": 181.2612433438635
     },
     {
      "date": "2025-07-01",
-     "close": 173.69305171995893
+     "close": 174.5325152652149
     },
     {
      "date": "2025-08-01",
-     "close": 197.9111166740404
+     "close": 198.64220119700622
     },
     {
      "date": "2025-09-01",
-     "close": 218.9211278715702
+     "close": 219.72982040483294
     },
     {
      "date": "2025-10-01",
-     "close": 232.2011679987918
+     "close": 233.05893269687658
     },
     {
      "date": "2025-11-01",
-     "close": 239.7996294587374
+     "close": 240.45235433277594
     },
     {
      "date": "2025-12-01",
-     "close": 230.38185983505173
+     "close": 231.0089336423407
     },
     {
      "date": "2026-01-01",
-     "close": 218.27727835534824
+     "close": 218.8713939686968
     },
     {
      "date": "2026-02-01",
-     "close": 223.12450015898867
+     "close": 223.52268459744664
     },
     {
      "date": "2026-03-01",
-     "close": 221.7173057786713
+     "close": 222.11296997416684
     },
     {
      "date": "2026-04-01",
-     "close": 238.44984579645825
+     "close": 238.8753891014785
     },
     {
      "date": "2026-05-01",
-     "close": 267.3920453088431
+     "close": 267.6226456923905
     },
     {
      "date": "2026-06-01",
-     "close": 269.44849554886423
+     "close": 269.6808919973191
     },
     {
      "date": "2026-07-01",
-     "close": 267.50160492180476
+     "close": 267.7322982001333
     },
     {
      "date": "2026-08-01",
@@ -808,7 +816,11 @@
     },
     {
      "date": "2026-11-01",
-     "close": 307.0653249836396
+     "close": 319.23799790667545
+    },
+    {
+     "date": "2026-12-01",
+     "close": 318.998373192444
     }
    ],
    "USDEUR=X": [
@@ -990,7 +1002,11 @@
     },
     {
      "date": "2026-11-01",
-     "close": 0.890999972820282
+     "close": 0.9229999780654907
+    },
+    {
+     "date": "2026-12-01",
+     "close": 0.9340000152587891
     }
    ]
   }
@@ -1003,12 +1019,12 @@
      "symbol": "VWCE.DE",
      "exchange": "XETRA",
      "amount": 26.0,
-     "value": 4390.880126953125,
+     "value": 4418.960174560547,
      "spending": 2917.8,
      "spending_percent": 100.0,
-     "profit_net": 1473.0801269531248,
-     "profit_percent": 50.4859869406102,
-     "current_price": 168.8800048828125,
+     "profit_net": 1501.1601745605467,
+     "profit_percent": 51.448357480312104,
+     "current_price": 169.9600067138672,
      "break_even_price": 112.22307692307693,
      "price25": 140.27884615384616,
      "price50": 168.3346153846154,
@@ -1019,18 +1035,18 @@
     }
    ],
    "total": {
-    "value": 4390.880126953125,
+    "value": 4418.960174560547,
     "spending": 2917.8,
-    "profit_net": 1473.0801269531248,
-    "profit_percent": 50.4859869406102,
+    "profit_net": 1501.1601745605467,
+    "profit_percent": 51.448357480312104,
     "realized_profit": 0,
-    "cash_out": 4171.336120605469,
-    "time_interval_days": 1029,
-    "time_interval_months": 34.3,
-    "time_interval_years": 2.819178082191781,
-    "avg_day_roi": 0.0490631554330517,
-    "avg_month_roi": 1.471894662991551,
-    "avg_year_roi": 17.90805173306387
+    "cash_out": 4198.01216583252,
+    "time_interval_days": 1080,
+    "time_interval_months": 36.0,
+    "time_interval_years": 2.958904109589041,
+    "avg_day_roi": 0.047637368037326024,
+    "avg_month_roi": 1.4291210411197808,
+    "avg_year_roi": 17.387639333623998
    },
    "monthly_spending": [
     {
@@ -1229,7 +1245,11 @@
     },
     {
      "month": "2026-11",
-     "value": 4390.880126953125
+     "value": 4392.960174560547
+    },
+    {
+     "month": "2026-12",
+     "value": null
     }
    ],
    "entry_points": {
@@ -1416,7 +1436,11 @@
      },
      {
       "date": "2026-11-01",
-      "close": 168.8800048828125
+      "close": 168.9600067138672
+     },
+     {
+      "date": "2026-12-01",
+      "close": null
      }
     ],
     "USDEUR=X": [
@@ -1558,7 +1582,11 @@
      },
      {
       "date": "2026-11-01",
-      "close": 0.890999972820282
+      "close": 0.9229999780654907
+     },
+     {
+      "date": "2026-12-01",
+      "close": 0.9340000152587891
      }
     ]
    }
@@ -1582,7 +1610,7 @@
    }
   },
   "start_year": 2027,
-  "start_value": 12553.617431135477,
+  "start_value": 12673.860458791902,
   "start_label": "the real portfolio's current value plus 5000.00 cash",
   "invested_last_12_months": 0,
   "rows": [
@@ -1592,11 +1620,11 @@
     "income": 45000,
     "contribution": 6750.0,
     "deposit_withdrawal": 0,
-    "return_before_fees": 1115.0032201794836,
-    "net_worth_before_fees": 20418.62065131496,
-    "return_after_fees": 1067.217367886077,
-    "net_worth_after_fees": 20370.834799021555,
-    "net_worth_real": 19971.406665707407
+    "return_before_fees": 1123.4202321154332,
+    "net_worth_before_fees": 20547.280690907333,
+    "return_after_fees": 1075.2736507390573,
+    "net_worth_after_fees": 20499.134109530958,
+    "net_worth_real": 20097.190303461724
    },
    {
     "year": 2028,
@@ -1604,11 +1632,11 @@
     "income": 45900.0,
     "contribution": 6885.0,
     "deposit_withdrawal": 0,
-    "return_before_fees": 1670.2784455920473,
-    "net_worth_before_fees": 28973.899096907007,
-    "return_after_fees": 1595.4934315344444,
-    "net_worth_after_fees": 28851.328230556,
-    "net_worth_real": 27730.99599246059
+    "return_before_fees": 1679.2846483635135,
+    "net_worth_before_fees": 29111.56533927085,
+    "return_after_fees": 1604.0894853385744,
+    "net_worth_after_fees": 28988.22359486953,
+    "net_worth_real": 27862.57554293496
    },
    {
     "year": 2029,
@@ -1616,11 +1644,11 @@
     "income": 46818.0,
     "contribution": 7022.7,
     "deposit_withdrawal": 0,
-    "return_before_fees": 2273.967436783491,
-    "net_worth_before_fees": 38270.5665336905,
-    "return_after_fees": 2168.2994414472523,
-    "net_worth_after_fees": 38042.32767200325,
-    "net_worth_real": 35848.13502348573
+    "return_before_fees": 2283.6040737489598,
+    "net_worth_before_fees": 38417.869413019806,
+    "return_after_fees": 2177.471430856259,
+    "net_worth_after_fees": 38188.39502572579,
+    "net_worth_real": 35985.77755324666
    },
    {
     "year": 2030,
@@ -1628,11 +1656,11 @@
     "income": 47754.36,
     "contribution": 7163.154,
     "deposit_withdrawal": -15000,
-    "return_before_fees": 2404.6500473583355,
-    "net_worth_before_fees": 32838.37058104884,
-    "return_after_fees": 2286.301613024218,
-    "net_worth_after_fees": 32491.78328502747,
-    "net_worth_real": 30017.385371317378
+    "return_before_fees": 2414.961248911387,
+    "net_worth_before_fees": 32995.984661931194,
+    "return_after_fees": 2296.088125723628,
+    "net_worth_after_fees": 32647.637151449417,
+    "net_worth_real": 30161.37025293984
    },
    {
     "year": 2031,
@@ -1640,11 +1668,11 @@
     "income": 48709.4472,
     "contribution": 7306.41708,
     "deposit_withdrawal": 0,
-    "return_before_fees": 2554.410538473419,
-    "net_worth_before_fees": 42699.19819952226,
-    "return_after_fees": 2421.714452276841,
-    "net_worth_after_fees": 42219.914817304314,
-    "net_worth_real": 38239.877638427104
+    "return_before_fees": 2565.443524135184,
+    "net_worth_before_fees": 42867.845266066375,
+    "return_after_fees": 2432.156661327111,
+    "net_worth_after_fees": 42386.21089277653,
+    "net_worth_real": 38390.49711753609
    },
    {
     "year": 2032,
@@ -1652,11 +1680,11 @@
     "income": 49683.636144000004,
     "contribution": 7452.545421600001,
     "deposit_withdrawal": 0,
-    "return_before_fees": 3249.7829637225586,
-    "net_worth_before_fees": 53401.52658484482,
-    "return_after_fees": 3078.3945643829893,
-    "net_worth_after_fees": 52750.85480328731,
-    "net_worth_real": 46841.249451178155
+    "return_before_fees": 3261.588258380647,
+    "net_worth_before_fees": 53581.97894604702,
+    "return_after_fees": 3089.5364014396278,
+    "net_worth_after_fees": 52928.29271581616,
+    "net_worth_real": 46998.80923961863
    },
    {
     "year": 2033,
@@ -1664,11 +1692,11 @@
     "income": 50677.308866880005,
     "contribution": 7601.596330032001,
     "deposit_withdrawal": 0,
-    "return_before_fees": 4004.162732490258,
-    "net_worth_before_fees": 65007.285647367076,
-    "return_after_fees": 3788.9607488763218,
-    "net_worth_after_fees": 64141.41188219563,
-    "net_worth_real": 55838.95898471284
+    "return_before_fees": 4016.794397774412,
+    "net_worth_before_fees": 65200.369673853435,
+    "return_after_fees": 3800.849089015755,
+    "net_worth_after_fees": 64330.73813486392,
+    "net_worth_real": 56003.77888105204
    },
    {
     "year": 2034,
@@ -1676,11 +1704,11 @@
     "income": 51690.855044217606,
     "contribution": 7753.628256632642,
     "deposit_withdrawal": 0,
-    "return_before_fees": 4821.886984297838,
-    "net_worth_before_fees": 77582.80088829756,
-    "return_after_fees": 4557.221142704301,
-    "net_worth_after_fees": 76452.26128153257,
-    "net_worth_real": 65251.26885949862
+    "return_before_fees": 4835.402866151883,
+    "net_worth_before_fees": 77789.40079663796,
+    "return_after_fees": 4569.906001633076,
+    "net_worth_after_fees": 76654.27239312964,
+    "net_worth_real": 65423.68339812013
    },
    {
     "year": 2035,
@@ -1688,11 +1716,11 @@
     "income": 52724.67214510196,
     "contribution": 7908.700821765295,
     "deposit_withdrawal": 10000,
-    "return_before_fees": 6057.600590942615,
-    "net_worth_before_fees": 101549.10230100546,
-    "return_after_fees": 5722.2429833918195,
-    "net_worth_after_fees": 100083.20508668968,
-    "net_worth_real": 83745.1488817008
+    "return_before_fees": 6072.062584526443,
+    "net_worth_before_fees": 101770.16420292969,
+    "return_after_fees": 5735.777727868823,
+    "net_worth_after_fees": 100298.75094276376,
+    "net_worth_real": 83925.50801180782
    },
    {
     "year": 2036,
@@ -1700,11 +1728,11 @@
     "income": 53779.165588004005,
     "contribution": 8066.874838200601,
     "deposit_withdrawal": 0,
-    "return_before_fees": 7390.777780407404,
-    "net_worth_before_fees": 117006.75491961346,
-    "return_after_fees": 6975.815047887929,
-    "net_worth_after_fees": 115125.8949727782,
-    "net_worth_real": 94443.33221252427
+    "return_before_fees": 7406.2521135421,
+    "net_worth_before_fees": 117243.29115467239,
+    "return_after_fees": 6990.2566202448925,
+    "net_worth_after_fees": 115355.88240120925,
+    "net_worth_real": 94632.00200843034
    },
    {
     "year": 2037,
@@ -1712,11 +1740,11 @@
     "income": 54854.74889976408,
     "contribution": 8228.212334964614,
     "deposit_withdrawal": 0,
-    "return_before_fees": 8478.460276096705,
-    "net_worth_before_fees": 133713.4275306748,
-    "return_after_fees": 7989.080076397454,
-    "net_worth_after_fees": 131343.18738414027,
-    "net_worth_real": 105634.47104976804
+    "return_before_fees": 8495.017812550828,
+    "net_worth_before_fees": 133966.52130218784,
+    "return_after_fees": 8004.489234102334,
+    "net_worth_after_fees": 131588.5839702762,
+    "net_worth_real": 105831.83445391685
    },
    {
     "year": 2038,
@@ -1724,11 +1752,11 @@
     "income": 55951.84387775937,
     "contribution": 8392.776581663906,
     "deposit_withdrawal": 0,
-    "return_before_fees": 9653.687107505473,
-    "net_worth_before_fees": 151759.89121984417,
-    "return_after_fees": 9081.151570223139,
-    "net_worth_after_fees": 148817.11553602733,
-    "net_worth_real": 117341.28000990443
+    "return_before_fees": 9671.403671511387,
+    "net_worth_before_fees": 152030.70155536314,
+    "return_after_fees": 9097.593141494246,
+    "net_worth_after_fees": 149078.95369343436,
+    "net_worth_real": 117547.73761012674
    },
    {
     "year": 2039,
@@ -1736,11 +1764,11 @@
     "income": 57070.88075531456,
     "contribution": 8560.632113297184,
     "deposit_withdrawal": 0,
-    "return_before_fees": 10922.814509354495,
-    "net_worth_before_fees": 171243.33784249585,
-    "return_after_fees": 10257.527916709287,
-    "net_worth_after_fees": 167635.2755660338,
-    "net_worth_real": 129587.52036330196
+    "return_before_fees": 10941.771232840823,
+    "net_worth_before_fees": 171533.10490150115,
+    "return_after_fees": 10275.071073255558,
+    "net_worth_after_fees": 167914.6568799871,
+    "net_worth_real": 129803.49120588748
    },
    {
     "year": 2040,
@@ -1748,11 +1776,11 @@
     "income": 58212.29837042085,
     "contribution": 8731.844755563128,
     "deposit_withdrawal": 0,
-    "return_before_fees": 12292.648215419422,
-    "net_worth_before_fees": 192267.8308134784,
-    "return_after_fees": 11524.08026223563,
-    "net_worth_after_fees": 187891.20058383254,
-    "net_worth_real": 142398.04826239528
+    "return_before_fees": 12312.931909549792,
+    "net_worth_before_fees": 192577.8815666141,
+    "return_after_fees": 11542.7988102705,
+    "net_worth_after_fees": 188189.30044582073,
+    "net_worth_real": 142623.97070262936
    },
    {
     "year": 2041,
@@ -1760,11 +1788,11 @@
     "income": 59376.54433782927,
     "contribution": 8906.48165067439,
     "deposit_withdrawal": 0,
-    "return_before_fees": 13770.47501471709,
-    "net_worth_before_fees": 214944.78747886987,
-    "return_after_fees": 12887.077574414374,
-    "net_worth_after_fees": 209684.7598089213,
-    "net_worth_real": 155798.86519213312
+    "return_before_fees": 13792.178567436591,
+    "net_worth_before_fees": 215276.54178472506,
+    "return_after_fees": 12907.050265167582,
+    "net_worth_after_fees": 210002.8323616627,
+    "net_worth_real": 156035.19778402502
    },
    {
     "year": 2042,
@@ -1772,11 +1800,11 @@
     "income": 60564.07522458585,
     "contribution": 9084.611283687878,
     "deposit_withdrawal": 0,
-    "return_before_fees": 15364.09651844997,
-    "net_worth_before_fees": 239393.49528100772,
-    "return_after_fees": 14353.213385201272,
-    "net_worth_after_fees": 233122.58447781048,
-    "net_worth_real": 169817.17074510397
+    "return_before_fees": 15387.319319859833,
+    "net_worth_before_fees": 239748.47238827278,
+    "return_after_fees": 14374.524246234945,
+    "net_worth_after_fees": 233461.96789158552,
+    "net_worth_real": 170064.39317211244
    },
    {
     "year": 2043,
@@ -1784,11 +1812,11 @@
     "income": 61775.35672907757,
     "contribution": 9266.303509361636,
     "deposit_withdrawal": 0,
-    "return_before_fees": 17081.8652924982,
-    "net_worth_before_fees": 265741.66408286756,
-    "return_after_fees": 15929.634327576918,
-    "net_worth_after_fees": 258318.52231474902,
-    "net_worth_real": 184481.41782845676
+    "return_before_fees": 17106.713690006753,
+    "net_worth_before_fees": 266121.4895876412,
+    "return_after_fees": 15952.373016299845,
+    "net_worth_after_fees": 258680.644417247,
+    "net_worth_real": 184740.03187710192
    },
    {
     "year": 2044,
@@ -1796,11 +1824,11 @@
     "income": 63010.86386365912,
     "contribution": 9451.629579548868,
     "deposit_withdrawal": 0,
-    "return_before_fees": 18932.723521084943,
-    "net_worth_before_fees": 294126.0171835014,
-    "return_after_fees": 17623.970586003074,
-    "net_worth_after_fees": 285394.12248030095,
-    "net_worth_real": 199821.37041466997
+    "return_before_fees": 18959.3113064191,
+    "net_worth_before_fees": 294532.4304736092,
+    "return_after_fees": 17648.23276687044,
+    "net_worth_after_fees": 285780.5067636663,
+    "net_worth_real": 200091.90099300758
    },
    {
     "year": 2045,
@@ -1808,11 +1836,11 @@
     "income": 64271.08114093231,
     "contribution": 9640.662171139846,
     "deposit_withdrawal": 0,
-    "return_before_fees": 20926.244378834992,
-    "net_worth_before_fees": 324692.9237334762,
-    "return_after_fees": 19444.36838891335,
-    "net_worth_after_fees": 314479.15304035414,
-    "net_worth_real": 215868.16395338517
+    "return_before_fees": 20954.693309142538,
+    "net_worth_before_fees": 325127.7859538916,
+    "return_after_fees": 19470.256135898828,
+    "net_worth_after_fees": 314891.42507070495,
+    "net_worth_real": 216151.1601564109
    },
    {
     "year": 2046,
@@ -1820,11 +1848,11 @@
     "income": 65556.50276375095,
     "contribution": 9833.475414562643,
     "deposit_withdrawal": 0,
-    "return_before_fees": 23072.67630085303,
-    "net_worth_before_fees": 357599.07544889185,
-    "return_after_fees": 21399.524680091577,
-    "net_worth_after_fees": 345712.15313500835,
-    "net_worth_real": 232654.36856692345
+    "return_before_fees": 23103.116656282105,
+    "net_worth_before_fees": 358064.3780247363,
+    "return_after_fees": 21427.146906125083,
+    "net_worth_after_fees": 346152.0473913927,
+    "net_worth_real": 232950.404791069
    },
    {
     "year": 2047,
@@ -1832,11 +1860,11 @@
     "income": 66867.63281902597,
     "contribution": 10030.144922853895,
     "deposit_withdrawal": 0,
-    "return_before_fees": 25382.990353722318,
-    "net_worth_before_fees": 393012.21072546806,
-    "return_after_fees": 23498.72411496117,
-    "net_worth_after_fees": 379241.02217282343,
-    "net_worth_real": 250214.05515775233
+    "return_before_fees": 25415.56153403143,
+    "net_worth_before_fees": 393510.0844816216,
+    "return_after_fees": 23528.19703013892,
+    "net_worth_after_fees": 379710.38934438553,
+    "net_worth_real": 250523.73226673595
    },
    {
     "year": 2048,
@@ -1844,11 +1872,11 @@
     "income": 68204.98547540649,
     "contribution": 10230.747821310973,
     "deposit_withdrawal": 0,
-    "return_before_fees": 27868.930924528653,
-    "net_worth_before_fees": 431111.8894713077,
-    "return_after_fees": 25751.87853759309,
-    "net_worth_after_fees": 415223.6485317275,
-    "net_worth_real": 268582.8645620801
+    "return_before_fees": 27903.7820874594,
+    "net_worth_before_fees": 431644.614390392,
+    "return_after_fees": 25783.32613808775,
+    "net_worth_after_fees": 415724.46330378426,
+    "net_worth_real": 268906.8111064777
    },
    {
     "year": 2049,
@@ -1856,11 +1884,11 @@
     "income": 69569.08518491461,
     "contribution": 10435.362777737191,
     "deposit_withdrawal": 0,
-    "return_before_fees": 30543.069960212342,
-    "net_worth_before_fees": 472090.3222092572,
-    "return_after_fees": 28169.56910467994,
-    "net_worth_after_fees": 453828.5804141446,
-    "net_worth_real": 287798.0798899406
+    "return_before_fees": 30580.360704548242,
+    "net_worth_before_fees": 472660.3378726774,
+    "return_after_fees": 28203.123694407743,
+    "net_worth_after_fees": 454362.9497759292,
+    "net_worth_real": 288136.95338295266
    },
    {
     "year": 2050,
@@ -1868,11 +1896,11 @@
     "income": 70960.46688861291,
     "contribution": 10644.070033291937,
     "deposit_withdrawal": 0,
-    "return_before_fees": 33418.865005813226,
-    "net_worth_before_fees": 516153.2572483624,
-    "return_after_fees": 30763.091233862968,
-    "net_worth_after_fees": 495235.7416812995,
-    "net_worth_real": 307898.70219859475
+    "return_before_fees": 33458.76610225264,
+    "net_worth_before_fees": 516763.174008222,
+    "return_after_fees": 30798.893981102538,
+    "net_worth_after_fees": 495805.91379032366,
+    "net_worth_real": 308253.1904505985
    },
    {
     "year": 2051,
@@ -1880,11 +1908,11 @@
     "income": 72379.67622638517,
     "contribution": 10856.951433957776,
     "deposit_withdrawal": 0,
-    "return_before_fees": 36510.72130757389,
-    "net_worth_before_fees": 563520.929989894,
-    "return_after_fees": 33544.502565684656,
-    "net_worth_after_fees": 539637.1956809419,
-    "net_worth_real": 328925.5296528437
+    "return_before_fees": 36553.415480764066,
+    "net_worth_before_fees": 564173.5409229439,
+    "return_after_fees": 33582.70409698928,
+    "net_worth_after_fees": 540245.5693212707,
+    "net_worth_real": 329296.35216743976
    },
    {
     "year": 2052,
@@ -1892,11 +1920,11 @@
     "income": 73827.26975091288,
     "contribution": 11074.090462636932,
     "deposit_withdrawal": 0,
-    "return_before_fees": 39834.058265484884,
-    "net_worth_before_fees": 614429.0787180158,
-    "return_after_fees": 36526.674141121446,
-    "net_worth_after_fees": 587237.9602847003,
-    "net_worth_real": 350921.24033292575
+    "return_before_fees": 39879.74103079837,
+    "net_worth_before_fees": 615127.3724163792,
+    "return_after_fees": 36567.43517502348,
+    "net_worth_after_fees": 587887.0949589311,
+    "net_worth_real": 351309.149767312
    }
   ]
  }
