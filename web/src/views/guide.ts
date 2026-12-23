@@ -92,7 +92,14 @@ export function guide(): HTMLElement {
         h(
           'ul',
           null,
-          h('li', null, code('type'), ' is buy or sell, and ', code('date'), ' is YYYY-MM-DD.'),
+          h('li', null, code('type'), ' is buy, sell or split, and ', code('date'), ' is YYYY-MM-DD.'),
+          h(
+            'li',
+            null,
+            'a split row has the new shares per old share as its ',
+            code('quantity'),
+            ', such as 4 for a 4-for-1 split or 0.1 for a 1-for-10, and 0 as its price and fees.',
+          ),
           h('li', null, code('symbol'), ' is the ticker as yahoo finance writes it.'),
           h('li', null, code('price'), ', ', code('fees'), ' and ', code('ex_fees'), " are in the trade's currency."),
           h(

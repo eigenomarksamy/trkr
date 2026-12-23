@@ -101,3 +101,50 @@ def test_the_trades_given_keep_their_order():
     trades = [trade('buy', '2024-02-01', 'B', 1, 10), trade('buy', '2024-01-01', 'A', 1, 10)]
     holdings(trades)
     assert [t.symbol for t in trades] == ['B', 'A']
+
+
+def test_a_split_row_multiplies_what_is_held_and_moves_no_money():
+    held = holdings(
+        [
+            trade('buy', '2024-01-10', 'A', 10, 100),
+            # A split's price and fees are read and unused.
+            trade('split', '2024-03-10', 'A', 4, 0),
+            trade('sell', '2024-04-10', 'A', 40, 30),
+        ]
+    )
+    # 10 for 1000 become 40 for 1000. Selling all 40 at 30 raises 1200: +200.
+    basis = held['A'].basis
+    assert (basis.quantity, basis.cost) == (0, 0)
+    assert basis.realized_profit == pytest.approx(200)
+
+
+def test_a_trade_on_a_splits_day_counts_before_it_when_it_comes_first():
+    before = holdings(
+        [trade('buy', '2024-03-10', 'A', 10, 100), trade('split', '2024-03-10', 'A', 2, 0)]
+    )
+    after = holdings(
+        [trade('split', '2024-03-10', 'A', 2, 0), trade('buy', '2024-03-10', 'A', 10, 100)]
+    )
+    # Bought before the split: 20 shares. After it, nothing was held to split: 10.
+    assert before['A'].basis.quantity == 20
+    assert after['A'].basis.quantity == 10
+
+
+def test_selling_more_than_a_split_left_is_an_input_error(capsys):
+    with pytest.raises(Exception, match='^400$'):
+        holdings(
+            [
+                trade('buy', '2024-01-10', 'A', 10, 100),
+                trade('split', '2024-03-10', 'A', 0.5, 0),
+                trade('sell', '2024-04-10', 'A', 6, 100),
+            ]
+        )
+    assert 'more than the 5.0 held.' in capsys.readouterr().out
+
+
+def test_a_split_ratio_that_is_not_more_than_0_is_an_input_error(capsys):
+    with pytest.raises(Exception, match='^400$'):
+        holdings(
+            [trade('buy', '2024-01-10', 'A', 10, 100), trade('split', '2024-03-10', 'A', 0, 0)]
+        )
+    assert 'the split of A on 2024-03-10 has the ratio 0.0' in capsys.readouterr().out

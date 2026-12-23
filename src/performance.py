@@ -15,7 +15,11 @@ Part of X12's tested calculation core (docs/MODERNIZATION.md). Prices are in the
 - Entry points: the month of each symbol's first buy.
 - Month-end valuation: from the first trade's month through today's, what is held at the end of
   each month, buys added and sells taken off by quantity, times each symbol's last close in that
-  month, or its last close before it, or its current price when it has none yet.
+  month, or its last close before it, or its current price when it has none yet. The closes are
+  adjusted for splits and not for dividends (owner, 2026-12-23), as src/market_mngr.py fetches
+  them: Yahoo divides each close before a split by its ratio. So the quantities are restated in
+  today's shares, each trade's quantity times the ratios of the splits after it in the ledger,
+  and a month's value is what its holdings were worth then, a split moving neither.
 
 Monthly figures are keyed by month keys like 'jan24' (src/months.py). Each function takes the
 trades in any order and leaves the list given in its order.
@@ -99,6 +103,23 @@ def entry_points(trades: Iterable[Transaction]) -> dict[str, str]:
     return points
 
 
+def restated_quantities(walked: list[Transaction]) -> list[float]:
+    """Each trade's quantity in today's shares: times the ratio of each later split of its symbol.
+
+    walked is the ledger's order. A split's own entry is its ratio, unused.
+    """
+    later = {}
+    restated = [0.0] * len(walked)
+    for i in range(len(walked) - 1, -1, -1):
+        trade = walked[i]
+        if trade.type == ledger.SPLIT:
+            restated[i] = trade.quantity
+            later[trade.symbol] = later.get(trade.symbol, 1) * trade.quantity
+        else:
+            restated[i] = trade.quantity * later.get(trade.symbol, 1)
+    return restated
+
+
 def month_end_valuation(
     trades: Iterable[Transaction], history: dict, prices: dict, today: date
 ) -> dict[str, float]:
@@ -115,6 +136,7 @@ def month_end_valuation(
         for symbol, closes in history.items()
     }
     walked = ledger.in_date_order(trades)
+    in_todays_shares = restated_quantities(walked)
     valuation = {}
     held = {}
     last_close = {}
@@ -126,9 +148,9 @@ def month_end_valuation(
         while next_trade < len(walked) and walked[next_trade].date <= month_end:
             trade = walked[next_trade]
             if trade.type == ledger.BUY:
-                held[trade.symbol] = held.get(trade.symbol, 0) + trade.quantity
+                held[trade.symbol] = held.get(trade.symbol, 0) + in_todays_shares[next_trade]
             elif trade.type == ledger.SELL:
-                held[trade.symbol] = held.get(trade.symbol, 0) - trade.quantity
+                held[trade.symbol] = held.get(trade.symbol, 0) - in_todays_shares[next_trade]
             next_trade += 1
         for symbol, closes in month_closes.items():
             if month in closes:

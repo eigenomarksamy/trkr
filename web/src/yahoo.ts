@@ -53,7 +53,8 @@ const finite = (value: unknown): number | null => (typeof value === 'number' && 
 
 /**
  * A Quote from Yahoo's chart answer, or null when it holds no ticker. Closes are adjusted for
- * splits and dividends, as yfinance's history is by default (auto_adjust).
+ * splits and not for dividends, as the CLI asks yfinance for them (auto_adjust=False, owner,
+ * 2026-12-23): the chart's close, never its adjclose.
  */
 export function quoteFromChart(data: unknown, withCloses: boolean): Quote | null {
   if (!isRecord(data) || !isRecord(data.chart) || !Array.isArray(data.chart.result)) return null;
@@ -67,7 +68,7 @@ export function quoteFromChart(data: unknown, withCloses: boolean): Quote | null
     const first: unknown = Array.isArray(list) ? list[0] : undefined;
     return isRecord(first) && Array.isArray(first[field]) ? first[field] : null;
   };
-  const values = series('adjclose', 'adjclose') ?? series('quote', 'close') ?? [];
+  const values = series('quote', 'close') ?? [];
   const day = dayFormatter(meta.exchangeTimezoneName, meta.gmtoffset);
   const closes = withCloses
     ? timestamps.flatMap((t: unknown, i) => (typeof t === 'number' ? [{ date: day(t), close: finite(values[i]) }] : []))
@@ -108,7 +109,6 @@ export async function pricesRoute(request: Request, now: Date = new Date()): Pro
     period2: String(today),
     interval: '1wk',
     events: 'div,splits',
-    includeAdjustedClose: 'true',
   });
   const init: CachedInit = {
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },

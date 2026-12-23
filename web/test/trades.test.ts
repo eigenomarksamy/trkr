@@ -180,7 +180,7 @@ describe('trades in bulk', () => {
     const bulk = readTrades(text, TODAY);
     expect(bulk.good.map((row) => row.line)).toEqual([2, 8]);
     expect(bulk.bad.map((row) => [row.line, row.problems])).toEqual([
-      [3, ['type should be buy or sell.']],
+      [3, ['type should be buy, sell or split.']],
       [5, ['date is after today, and a trade needs prices from its day on.', 'quantity should be more than 0.', 'currency should be a three-letter code, such as EUR or USD.']],
       [6, [`it has 7 columns, and a trade has 11, in this order: ${COLUMNS.join(', ')}.`]],
       [7, [`it has 12 columns, and a trade has 11, in this order: ${COLUMNS.join(', ')}.`]],
@@ -296,5 +296,34 @@ describe('routes', () => {
     expect(isTrades('#trades/')).toBe(true);
     expect(isTrades('#/transactions')).toBe(false);
     expect(isGuide(TRADES_HREF)).toBe(false);
+  });
+});
+
+describe('a split from the form', () => {
+  const split = (extra: Partial<TradeFields> = {}) => fields({ type: 'split', quantity: '4', price: '', fees: '', ex_fees: '', ...extra });
+
+  it('reads the new shares per old share as its quantity, and moves no money', () => {
+    expect(checkTrade(split(), TODAY)).toMatchObject({ type: 'split', quantity: 4, price: 0, fees: 0, ex_fees: 0 });
+    expect(checkTrade(split({ type: 'Split', quantity: '0.1' }), TODAY)).toMatchObject({ type: 'split', quantity: 0.1 });
+  });
+
+  it('refuses a ratio that is not more than 0, and any money', () => {
+    expect(problemsOf({ type: 'split', quantity: '0', price: '0', fees: '0' })).toEqual(['quantity']);
+    expect(problemsOf({ type: 'split', quantity: '4', price: '10', fees: '0' })).toEqual(['price']);
+    expect(problemsOf({ type: 'split', quantity: '4', price: '0', fees: '1' })).toEqual(['fees']);
+    expect(problemsOf({ type: 'split', quantity: '4', price: '0', fees: '0', ex_fees: '2' })).toEqual(['ex_fees']);
+    const result = checkTrade(split({ price: '10' }), TODAY);
+    expect(Array.isArray(result) && result[0]?.message).toBe('price should be 0 for a split, which moves no money.');
+  });
+
+  it('still refuses any other type', () => {
+    expect(problemsOf({ type: 'dividend' })).toEqual(['type']);
+  });
+
+  it('reads a split row in bulk, as the CLI reads it', () => {
+    const bulk = readTrades('split,2024-03-10,4,0,0,EUR,VWCE.DE,XETRA,broker-a,1,0', TODAY);
+    expect(bulk.header).toBe(false);
+    expect(bulk.bad).toEqual([]);
+    expect(bulk.good[0]?.trade).toMatchObject({ type: 'split', quantity: 4 });
   });
 });

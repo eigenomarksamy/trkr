@@ -10,8 +10,9 @@ const TODAY_S = Date.UTC(2025, 0, 29) / 1000;
 const H = 3600;
 
 // A made-up answer from Yahoo's chart API, in its shape: weekly bars stamped at midnight in
-// Berlin, which is 23:00 UTC the day before.
-function chart(meta: Record<string, unknown> = {}, adjclose: (number | null)[] | null = [10, null, 12.5, 13]) {
+// Berlin, which is 23:00 UTC the day before. close is adjusted for splits, and adjclose for
+// dividends too, which the route leaves out.
+function chart(meta: Record<string, unknown> = {}, adjclose: (number | null)[] | null = [10, 10.5, 12.5, 13]) {
   const timestamp = [Date.UTC(2025, 0, 5, 23) / 1000, Date.UTC(2025, 0, 12, 23) / 1000, Date.UTC(2025, 0, 19, 23) / 1000, Date.UTC(2025, 0, 26, 23) / 1000];
   return {
     chart: {
@@ -20,7 +21,7 @@ function chart(meta: Record<string, unknown> = {}, adjclose: (number | null)[] |
           meta: { currency: 'EUR', symbol: 'AAA.DE', exchangeTimezoneName: 'Europe/Berlin', gmtoffset: H, regularMarketPrice: 13.2, ...meta },
           timestamp,
           indicators: {
-            quote: [{ close: [11, 11.5, 12.9, 13.4] }],
+            quote: [{ close: [11, null, 12.9, 13.4] }],
             ...(adjclose ? { adjclose: [{ adjclose }] } : {}),
           },
         },
@@ -47,7 +48,7 @@ afterEach(() => {
 });
 
 describe('price route', () => {
-  it('answers a quote with adjusted weekly closes dated where the exchange is', async () => {
+  it('answers a quote with weekly closes adjusted for splits only, dated where the exchange is', async () => {
     const calls = stubYahoo(Response.json(chart()));
     const response = await pricesRoute(request('ticker=AAA.DE&from=2025-01-06'), NOW);
     expect(response.status).toBe(200);
@@ -55,10 +56,10 @@ describe('price route', () => {
       currency: 'EUR',
       price: 13.2,
       closes: [
-        { date: '2025-01-06', close: 10 },
+        { date: '2025-01-06', close: 11 },
         { date: '2025-01-13', close: null },
-        { date: '2025-01-20', close: 12.5 },
-        { date: '2025-01-27', close: 13 },
+        { date: '2025-01-20', close: 12.9 },
+        { date: '2025-01-27', close: 13.4 },
       ],
     });
     expect(calls).toHaveLength(1);
@@ -69,7 +70,6 @@ describe('price route', () => {
       period2: String(TODAY_S),
       interval: '1wk',
       events: 'div,splits',
-      includeAdjustedClose: 'true',
     });
     expect(calls[0]!.init.cf).toMatchObject({ cacheEverything: true, cacheTtlByStatus: { '200-299': 3600, '429': 0 } });
   });
@@ -86,7 +86,7 @@ describe('price route', () => {
     expect(calls[0]!.url).toContain('/chart/USDEUR%3DX?');
   });
 
-  it('falls back to the unadjusted close, the last close and the offset', async () => {
+  it('takes the last close and the offset when the chart has no price or zone, adjclose or not', async () => {
     stubYahoo(Response.json(chart({ regularMarketPrice: undefined, exchangeTimezoneName: 'Not/AZone' }, null)));
     const quote = await (await pricesRoute(request('ticker=AAA.DE&from=2025-01-06'), NOW)).json();
     expect(quote.price).toBe(13.4);
@@ -167,7 +167,7 @@ describe('price route', () => {
     const quote = quoteFromChart(chart(), true)!;
     const market = priceMarket(['AAA.DE'], new Map([['AAA.DE', quote]]), 'EUR', '2025-01-29');
     expect(market.price.get('AAA.DE')).toBe(13.2);
-    expect([...market.history.get('AAA.DE')!]).toEqual([['2025-01', 13]]);
+    expect([...market.history.get('AAA.DE')!]).toEqual([['2025-01', 13.4]]);
   });
 });
 

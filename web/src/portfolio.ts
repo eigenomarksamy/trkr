@@ -1,6 +1,7 @@
 // The money math for a snapshot made in the browser: a port of Portfolio (src/portfolio_mngr.py)
-// and portfolio_snapshot (src/snapshot.py), lite history only. A change to either needs the same
-// change here. It walks the trades and adds up in the CLI's order, so the figures match to the
+// with the parts it uses, the ledger, cost basis, holdings and performance (src/ledger.py,
+// src/cost_basis.py, src/holdings.py, src/performance.py), and of portfolio_snapshot
+// (src/snapshot.py), lite history only. A change to any of them needs the same change here. It walks the trades and adds up in the CLI's order, so the figures match to the
 // last digit; test/portfolio.test.ts checks them against the CLI's golden snapshot.
 
 import { monthOf, priceMarket, type Market, type Quote } from './market';
@@ -88,6 +89,12 @@ function holdingsAndTotal(trades: Transaction[], span: Span, market: Market, tod
       }
       holding.spending -= cost;
       holding.realized_profit += received(t) - cost;
+    } else if (t.type === 'split') {
+      // quantity is the new shares per old share. The cost stays (src/cost_basis.py).
+      if (!(t.quantity > 0)) {
+        throw new TradeError(`the split of ${t.symbol} on ${t.date} has the ratio ${t.quantity}, and a ratio should be more than 0: 4 for a 4-for-1 split.`);
+      }
+      holding.amount *= t.quantity;
     }
   }
 
@@ -162,10 +169,32 @@ function entryPoints(trades: Transaction[]): Record<string, string> {
 }
 
 /**
- * compute_historical_valuation: the market value of the holdings at each month end, through
- * this month. A month without a close takes the one before it, or else today's price.
+ * restated_quantities: each trade's quantity in today's shares, times the ratio of each later
+ * split of its symbol. A split's own entry is its ratio, unused.
+ */
+function restated(trades: Transaction[]): number[] {
+  const later = new Map<string, number>();
+  const quantities = trades.map(() => 0);
+  for (let i = trades.length - 1; i >= 0; i--) {
+    const t = trades[i];
+    if (t === undefined) continue;
+    if (t.type === 'split') {
+      quantities[i] = t.quantity;
+      later.set(t.symbol, (later.get(t.symbol) ?? 1) * t.quantity);
+    } else {
+      quantities[i] = t.quantity * (later.get(t.symbol) ?? 1);
+    }
+  }
+  return quantities;
+}
+
+/**
+ * month_end_valuation: the market value of the holdings at each month end, through this month.
+ * A month without a close takes the one before it, or else today's price. The closes are
+ * adjusted for splits, so the quantities are in today's shares and a split moves no month.
  */
 function valuation(trades: Transaction[], span: Span, market: Market, today: string): Portfolio['valuation'] {
+  const inTodaysShares = restated(trades);
   const rows: Portfolio['valuation'] = [];
   const held = new Map<string, number>();
   const lastClose = new Map<string, number>();
@@ -175,8 +204,9 @@ function valuation(trades: Transaction[], span: Span, market: Market, today: str
     for (; next < trades.length; next++) {
       const t = trades[next];
       if (t === undefined || t.date > end) break;
-      if (t.type === 'buy') held.set(t.symbol, (held.get(t.symbol) ?? 0) + t.quantity);
-      else if (t.type === 'sell') held.set(t.symbol, (held.get(t.symbol) ?? 0) - t.quantity);
+      const quantity = inTodaysShares[next] ?? NaN;
+      if (t.type === 'buy') held.set(t.symbol, (held.get(t.symbol) ?? 0) + quantity);
+      else if (t.type === 'sell') held.set(t.symbol, (held.get(t.symbol) ?? 0) - quantity);
     }
     for (const [ticker, closes] of market.history) {
       const close = closes.get(month);

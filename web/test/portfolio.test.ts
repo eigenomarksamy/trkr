@@ -267,3 +267,47 @@ describe('priceMarket', () => {
     expect(() => priceMarket(['X'], new Map([['X', quote('', 1, 1)]]), 'EUR', TODAY)).toThrow(MarketError);
   });
 });
+
+// The same cases as tests/test_portfolio.py and tests/test_performance.py.
+describe('buildPortfolio, splits', () => {
+  it('changes neither the value nor the cost after a buy', () => {
+    // 10 bought at 100, then a 4-for-1 split: 40 shares at 30 are worth 1200, for the 1000 paid.
+    const { holdings, total } = buildPortfolio(
+      [trade('buy', '2024-01-10', 'A', 10, 100), trade('split', '2024-03-10', 'A', 4, 0)],
+      flat({ A: 30 }),
+      'EUR',
+      TODAY,
+    );
+    expect(holdings[0]).toMatchObject({ amount: 40, value: 1200, spending: 1000, break_even_price: 25 });
+    expect(total.profit_net).toBe(200);
+  });
+
+  it('moves neither the month-end values nor their line', () => {
+    // Yahoo's closes, adjusted for the split: January's 100 is 25, February's 110 is 27.5.
+    const closes = [
+      { date: '2024-01-29', close: 25 },
+      { date: '2024-02-26', close: 27.5 },
+      { date: '2024-03-25', close: 28 },
+      { date: '2024-04-01', close: 30 },
+    ];
+    const { valuation } = buildPortfolio(
+      [trade('buy', '2024-01-15', 'A', 10, 100), trade('split', '2024-03-10', 'A', 4, 0), trade('sell', '2024-04-05', 'A', 10, 30)],
+      new Map([['A', { currency: 'EUR', price: 30, closes }]]),
+      'EUR',
+      '2024-04-20',
+    );
+    expect(valuation).toEqual([
+      { month: '2024-01', value: 1000 },
+      { month: '2024-02', value: 1100 },
+      { month: '2024-03', value: 1120 },
+      { month: '2024-04', value: 900 },
+    ]);
+  });
+
+  it('refuses a ratio that is not more than 0, naming the row', () => {
+    const trades = [trade('buy', '2024-01-10', 'A', 10, 100), trade('split', '2024-03-10', 'A', 0, 0)];
+    expect(() => buildPortfolio(trades, flat({ A: 30 }), 'EUR', TODAY)).toThrow(
+      'the split of A on 2024-03-10 has the ratio 0, and a ratio should be more than 0: 4 for a 4-for-1 split.',
+    );
+  });
+});

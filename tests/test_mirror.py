@@ -66,7 +66,11 @@ class MirrorTicker:
         self.ticker = ticker
         self.info = {'currency': MARKET[ticker][0]}
 
-    def history(self, period=None, start=None, end=None, interval=None) -> pd.DataFrame:
+    def history(
+        self, period=None, start=None, end=None, interval=None, auto_adjust=True
+    ) -> pd.DataFrame:
+        # Closes adjusted for splits only, as the CLI asks since 2026-12-23.
+        assert auto_adjust is False
         if period == '1d':
             return pd.DataFrame(
                 {'Close': [close(self.ticker, TODAY)]}, index=pd.to_datetime([TODAY])

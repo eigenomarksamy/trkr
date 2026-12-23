@@ -10,6 +10,9 @@ Part of X12's tested calculation core, and the plan's decisions "Cost basis for 
 - A sell within 1e-9 (relative) of the quantity held sells all of it, and leaves the quantity and
   the cost basis exactly 0: selling all of 0.1 + 0.2 bought sells 0.3, which is not quite the sum.
 - Selling more than is held is an error, since every figure after it would be wrong.
+- A split multiplies the quantity held by its ratio and leaves the cost basis and the realized
+  profit as they are, so it changes neither what the holding cost nor what it is worth: only the
+  break-even price, which it divides by the ratio.
 - The break-even price is the cost basis over the quantity held.
 
 The order of the trades matters, so they come oldest first (src/ledger.py). Money is in the
@@ -63,6 +66,15 @@ class AverageCost:
         profit = proceeds - sold_cost
         self.realized_profit += profit
         return profit
+
+    def split(self, ratio: float) -> None:
+        """Splits the holding: ratio new shares for each one held, for the same cost.
+
+        Raises ValueError, and changes nothing, when ratio isn't more than 0.
+        """
+        if not ratio > 0:
+            raise ValueError(f'a split ratio should be more than 0, not {ratio}')
+        self.quantity *= ratio
 
     @property
     def break_even_price(self) -> float:

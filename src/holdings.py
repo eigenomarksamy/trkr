@@ -6,7 +6,8 @@ that build_positions reads (src/transactions.py) are something else: rows of the
 The method:
 
 - Every trade is walked once, oldest first (src/ledger.py), through its symbol's cost basis
-  (src/cost_basis.py): a buy adds its cost, and a sell takes off its share of it.
+  (src/cost_basis.py): a buy adds its cost, a sell takes off its share of it, and a split
+  multiplies the quantity. A split ratio that isn't more than 0 is an input error (400).
 - A symbol has a holding from its first trade, of any type, and keeps it once it is sold out, with
   its quantity 0 and its realized profit. The holdings are in the order of their first trades.
 - A holding's exchange is its first trade's.
@@ -31,7 +32,8 @@ class Holding:
 def holdings(trades: Iterable[Transaction]) -> dict[str, Holding]:
     """Each symbol traded, with what is held of it, by symbol.
 
-    A sell of more than is held is an input error (400), naming the trade.
+    A sell of more than is held, or a split ratio that isn't more than 0, is an input error
+    (400), naming the row.
     """
     held = {}
     for trade in ledger.in_date_order(trades):
@@ -47,5 +49,13 @@ def holdings(trades: Iterable[Transaction]) -> dict[str, Holding]:
                 raise input_error(
                     f'the sell of {trade.quantity} {trade.symbol} '
                     + f'on {trade.date} is more than the {error.held} held.'
+                ) from None
+        elif trade.type == ledger.SPLIT:
+            try:
+                basis.split(trade.quantity)
+            except ValueError:
+                raise input_error(
+                    f'the split of {trade.symbol} on {trade.date} has the ratio {trade.quantity}, '
+                    + 'and a ratio should be more than 0: 4 for a 4-for-1 split.'
                 ) from None
     return held

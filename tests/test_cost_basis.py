@@ -81,3 +81,42 @@ def test_selling_more_than_is_held_changes_nothing():
 def test_selling_with_nothing_held_is_overselling():
     with pytest.raises(Oversold):
         AverageCost().sell(1, 10)
+
+
+def test_a_split_multiplies_the_shares_for_the_same_cost():
+    basis = AverageCost()
+    basis.buy(10, 1000)
+    # 4-for-1: 40 shares for the same 1000, so the break-even goes from 100 to 25.
+    basis.split(4)
+    assert (basis.quantity, basis.cost, basis.realized_profit) == (40, 1000, 0)
+    assert basis.break_even_price == 25
+
+
+def test_a_reverse_split():
+    basis = AverageCost()
+    basis.buy(100, 500)
+    # 1-for-10: 10 shares for the same 500, a break-even of 50.
+    basis.split(0.1)
+    assert basis.quantity == pytest.approx(10)
+    assert basis.break_even_price == pytest.approx(50)
+
+
+def test_a_sell_after_a_split_sells_the_new_shares():
+    basis = AverageCost()
+    basis.buy(10, 1000)
+    basis.split(4)
+    # 10 of the 40 carry 1000 * 10 / 40 = 250. Sold for 300, they made 50.
+    assert basis.sell(10, 300) == pytest.approx(50)
+    assert (basis.quantity, basis.cost) == (30, pytest.approx(750))
+    # And all 30 that are left can be sold.
+    basis.sell(30, 900)
+    assert (basis.quantity, basis.cost) == (0, 0)
+
+
+@pytest.mark.parametrize('ratio', [0, -2, float('nan')])
+def test_a_split_ratio_that_is_not_more_than_0_changes_nothing(ratio):
+    basis = AverageCost()
+    basis.buy(10, 100)
+    with pytest.raises(ValueError):
+        basis.split(ratio)
+    assert (basis.quantity, basis.cost) == (10, 100)

@@ -57,11 +57,16 @@ One row per trade. The columns are read **by position**, so keep them in this or
 | buy  | 2024-01-08 | 10       | 1    | 105.20 | EUR      | vwce   | XETRA    | broker-a | 1       | 0       |
 | buy  | 2024-03-04 | 2        | 1    | 175.10 | USD      | aapl   | NASDAQ   | broker-b | 1.08    | 2       |
 
-- `type` is `buy` or `sell`. `date` is YYYY-MM-DD. Rows don't have to be in date order.
+- `type` is `buy`, `sell` or `split`. `date` is YYYY-MM-DD. Rows don't have to be in date order.
 - `price`, `fees` and `ex_fees` (currency exchange fees) are in the trade's own currency.
 - `ex_rate` is how many units of the trade's currency one unit of the default currency buys, so 1 when they are the same. The cost in the default currency is `(price × quantity + fees + ex_fees) / ex_rate`.
 - `currency`, `exchange` and `platform` are only shown.
 - A sell uses the average cost: it removes its share of what the holding cost, and the proceeds, `(price × quantity − fees − ex_fees) / ex_rate`, minus that share are realized profit. Selling more than you hold stops the run with an input error that names the trade.
+- A split is a row of its own: `quantity` is the new shares per old share, such as 4 for a 4-for-1 split or 0.1 for a 1-for-10 reverse split, and `price` and the fees are 0. It multiplies what you hold for the same cost, so neither the value nor the cost moves. A trade on the split's day counts before it when its row comes first. Record each split on the day Yahoo does, since past prices are adjusted from that day.
+
+  | type  | date       | quantity | fees | price | currency | symbol | exchange | platform | ex_rate | ex_fees |
+  |-------|------------|----------|------|-------|----------|--------|----------|----------|---------|---------|
+  | split | 2024-06-10 | 10       | 0    | 0     | USD      | nvda   | NASDAQ   | broker-b | 1       | 0       |
 
 Most brokers (IBKR, Degiro, Coinbase, …) can export trades as CSV, which you can rearrange into these columns.
 

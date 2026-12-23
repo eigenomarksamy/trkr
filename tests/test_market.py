@@ -137,3 +137,27 @@ def test_a_price_without_a_currency_is_not_guessed(monkeypatch, capsys):
     with pytest.raises(Exception, match='^503$'):
         weekly_market(monkeypatch, '2024-01-02', date(2024, 6, 30), tickers=['XXX'])
     assert 'XXX' in capsys.readouterr().out
+
+
+def test_closes_are_adjusted_for_splits_and_not_for_dividends(monkeypatch):
+    # yfinance's Close with auto_adjust=False is adjusted for splits only; its default also
+    # takes dividends off past closes, which made past values read low (owner, 2026-12-23).
+    asked = []
+
+    class RecordingTicker(StrictTicker):
+        def history(self, period=None, **kwargs):
+            asked.append(kwargs.get('auto_adjust'))
+            return super().history(period, **kwargs)
+
+    monkeypatch.setattr(market_mngr.yf, 'Ticker', RecordingTicker)
+    monkeypatch.setattr(
+        market_mngr, 'date', type('D', (date,), {'today': lambda: date(2024, 6, 30)})
+    )
+    MarketDataYahoo(
+        tickers=['AAA.AS', 'BBB'],
+        start_date='2024-01-02',
+        interval=Interval.WEEKLY,
+        req_currency='EUR',
+    )
+    # The history and the current price of each ticker, and of the USD pair BBB needs.
+    assert asked and set(asked) == {False}

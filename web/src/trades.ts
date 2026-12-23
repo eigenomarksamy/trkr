@@ -59,7 +59,9 @@ export function checkTrade(fields: TradeFields, today: string): Transaction | Tr
   const problem = (column: Column, message: string) => problems.push({ column, message });
 
   const type = text('type').toLowerCase();
-  if (type !== 'buy' && type !== 'sell') problem('type', 'type should be buy or sell.');
+  if (type !== 'buy' && type !== 'sell' && type !== 'split') problem('type', 'type should be buy, sell or split.');
+  // A split's quantity is the new shares per old share, and it moves no money (src/ledger.py).
+  const split = type === 'split';
 
   const date = text('date');
   if (!isDay(date)) problem('date', 'date should be a day, as YYYY-MM-DD.');
@@ -76,11 +78,13 @@ export function checkTrade(fields: TradeFields, today: string): Transaction | Tr
     }
     return parsed;
   };
-  const quantity = number('quantity', null, (n) => n > 0, 'should be more than 0');
-  const price = number('price', null, (n) => n >= 0, "can't be negative");
-  const fees = number('fees', 0, (n) => n >= 0, "can't be negative");
+  const noMoney = 'should be 0 for a split, which moves no money';
+  const money = (n: number) => (split ? n === 0 : n >= 0);
+  const quantity = number('quantity', null, (n) => n > 0, split ? 'should be more than 0: the new shares per old share, 4 for a 4-for-1 split' : 'should be more than 0');
+  const price = number('price', split ? 0 : null, money, split ? noMoney : "can't be negative");
+  const fees = number('fees', 0, money, split ? noMoney : "can't be negative");
   const exRate = number('ex_rate', 1, (n) => n > 0, 'should be more than 0');
-  const exFees = number('ex_fees', 0, (n) => n >= 0, "can't be negative");
+  const exFees = number('ex_fees', 0, money, split ? noMoney : "can't be negative");
 
   const currency = text('currency').toUpperCase();
   if (!CURRENCY.test(currency)) problem('currency', 'currency should be a three-letter code, such as EUR or USD.');
@@ -131,7 +135,7 @@ export interface Bulk {
 // that is a bad trade, such as a dividend on a day, still reads as a row and is flagged.
 function isHeader(cells: string[]): boolean {
   const cell = (column: Column) => (cells[COLUMNS.indexOf(column)] ?? '').trim();
-  return !/^(buy|sell)$/i.test(cell('type')) && !DAY.test(cell('date')) && !NUMBER.test(cell('quantity'));
+  return !/^(buy|sell|split)$/i.test(cell('type')) && !DAY.test(cell('date')) && !NUMBER.test(cell('quantity'));
 }
 
 /**

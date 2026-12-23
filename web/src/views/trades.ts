@@ -44,8 +44,8 @@ const FIELDS: Record<Column, FieldSpec> = {
   type: { label: 'type', kind: 'type', keep: true, empty: 'buy' },
   date: { label: 'date', kind: 'date', keep: true, empty: '' },
   symbol: { label: 'symbol', kind: 'text', hint: 'the ticker as yahoo finance writes it, such as VWCE.DE or AAPL.', empty: '' },
-  quantity: { label: 'quantity', kind: 'number', empty: '' },
-  price: { label: 'price', kind: 'number', hint: "per unit, in the trade's currency.", empty: '' },
+  quantity: { label: 'quantity', kind: 'number', hint: 'for a split, the new shares per old share: 4 for a 4-for-1 split.', empty: '' },
+  price: { label: 'price', kind: 'number', hint: "per unit, in the trade's currency. 0 for a split.", empty: '' },
   currency: { label: 'currency', kind: 'text', keep: true, hint: "the trade's currency.", empty: '' },
   fees: { label: 'fees', kind: 'number', hint: "in the trade's currency.", empty: '0' },
   ex_rate: {
@@ -270,7 +270,13 @@ export function tradesPage(reload: Reload): HTMLElement {
     const describedBy = spec.hint ? `${id}-hint` : null;
     const input =
       spec.kind === 'type'
-        ? h('select', { id, name: column }, h('option', { value: 'buy' }, 'buy'), h('option', { value: 'sell' }, 'sell'))
+        ? h(
+            'select',
+            { id, name: column },
+            h('option', { value: 'buy' }, 'buy'),
+            h('option', { value: 'sell' }, 'sell'),
+            h('option', { value: 'split' }, 'split'),
+          )
         : h('input', {
             id,
             name: column,

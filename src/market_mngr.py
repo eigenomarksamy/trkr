@@ -195,7 +195,7 @@ class MarketDataYahoo(MarketData):
 
     @staticmethod
     def get_current_price_ticker(ticker: str) -> float:
-        return float(yf.Ticker(ticker).history(period='1d')['Close'].iloc[-1])
+        return float(yf.Ticker(ticker).history(period='1d', auto_adjust=False)['Close'].iloc[-1])
 
     @staticmethod
     def assign_date(work_date: Union[str, date], date_format: str) -> date:
@@ -214,8 +214,11 @@ class MarketDataYahoo(MarketData):
         self.history[ticker] = {}
         # A window that starts today has no bars, and Yahoo warns the ticker may be delisted.
         if self.start_date < self.end_date:
+            # Close adjusted for splits and not for dividends (owner, 2026-12-23): past values
+            # are what the holdings were worth then. src/performance.py restates the quantities
+            # held in today's shares to match.
             history_data_frame = yf_ticker.history(
-                start=self.start_date, end=self.end_date, interval=self.interval
+                start=self.start_date, end=self.end_date, interval=self.interval, auto_adjust=False
             )
             if self.interval == Interval.DAILY:
                 self.history[ticker] = {

@@ -307,3 +307,17 @@ def test_entry_points_are_the_month_of_the_first_buy():
         ]
     )
     assert portfolio.get_entry_points_months() == {'AAA': 'feb24', 'BBB': 'apr24'}
+
+
+def test_a_split_after_a_buy_changes_neither_the_value_nor_the_cost():
+    # 10 bought at 100, then a 4-for-1 split: Yahoo's price is 30 a new share.
+    portfolio, total = make_portfolio(
+        [trade('buy', '2024-01-10', 'A', 10, 100), trade('split', '2024-03-10', 'A', 4, 0)],
+        prices={'A': 30},
+    ).calculate()
+    # 40 shares at 30 are worth 1200, for the 1000 paid: 25 a share to break even.
+    assert portfolio['A']['amount'] == 40
+    assert portfolio['A']['value'] == pytest.approx(1200)
+    assert portfolio['A']['spending'] == pytest.approx(1000)
+    assert portfolio['A']['break_even_price'] == pytest.approx(25)
+    assert total['profit_net'] == pytest.approx(200)
