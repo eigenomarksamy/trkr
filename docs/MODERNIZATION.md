@@ -58,6 +58,8 @@ Later: `phase-1-bugs` was merged into `main` (`c7bc1fb`).
 
 2026-12-17: W11a's and W23's headings say `· done`: W11a was done by 2026-11-24 and W23's choice, made on 2026-11-13, left its work to W11, but neither heading said so.
 
+2026-12-23: X12 is done (`5429360` to `c145f55`): the calculation core is five parts, each with its method written down and tested against HMRC's published worked examples of average cost and against hand-checked ones, and splits are recorded in the ledger, with past closes adjusted for splits only. The release gate now waits on X3 alone.
+
 ## Status (2026-11-07)
 
 | Area | State |
@@ -613,7 +615,7 @@ The gaps, each now an item in this plan:
 
 <a id="x12"></a>
 
-### X12: Tested calculation core (needs X1) · l
+### X12: Tested calculation core (needs X1) · done
 
 - [x] Separate the ledger, positions, cost basis (with the method stated explicitly), performance and currency conversion.
   - [x] The ledger, `src/ledger.py`: the trades by date, each converted at its own `ex_rate`. The cost basis, `src/cost_basis.py`: average cost. The positions, `src/holdings.py`, named holdings since the opening positions are rows of the ledger: each symbol's trades through its cost basis. Each states its method in its docstring, and `Portfolio.calculate` prices what they give it, with the same figures as before. 2026-12-23.
@@ -621,6 +623,7 @@ The gaps, each now an item in this plan:
 - [x] Test each against independently checked reference examples. `tests/test_reference.py`: the ledger, the cost basis and the holdings against HMRC's published worked examples of average cost (HS284's Example 3, with dealing costs and two sells, and HS285's Examples 2 to 4, a rights issue and two bonus issues as splits), to within HMRC's rounding to whole pounds and to the exact fractions. The currency conversion, and the performance across a split (the month-end valuation, monthly spending, entry points, worth and the average returns), against examples worked out by hand and checked with PowerShell's decimal arithmetic, apart from trkr and Python. Breaking a sell's proceeds or the split's restated quantities fails them. 2026-12-23.
 - [x] Splits and adjusted prices (X1, gap 4): a split recorded in the ledger, or the trades' quantities and prices adjusted to match the prices, so a split after a buy changes neither the value nor the cost. State whether past values use adjusted or as-traded closes. Recorded in the ledger, as a `split` row with its ratio in `quantity`, and past values use closes adjusted for splits only, with the quantities restated in today's shares: the owner's choices of 2026-12-23, in the decisions table ("Splits", "Past closes"). The ledger, the cost basis, the holdings and the month-end valuation state it in their docstrings, and the web app's port, trade checks, form, guide and price route follow. 2026-12-23.
 - Done when: each of the five is its own part with its method written down, and each has tests against reference examples worked out independently of trkr (by hand or with another tool), passing in `pytest`.
+- Result: done 2026-12-23. The five parts are `src/ledger.py`, `src/cost_basis.py` (average cost), `src/holdings.py`, `src/performance.py` and `src/currency.py`, each with its method in its docstring (`5429360`, `8321065`). Splits are rows of the ledger, and past closes are adjusted for splits only (`920836b`). `tests/test_reference.py` checks all five against HMRC's worked examples and hand-worked ones (`c145f55`), and 236 Python tests pass. The figures didn't change: the golden snapshots are as they were, and the web app's port follows each part.
 
 <a id="x3"></a>
 
