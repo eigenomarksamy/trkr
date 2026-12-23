@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-from src.portfolio_mngr import convert_date_to_short_str, history_key_date
+from src.months import convert_date_to_short_str, history_key_date
 
 # Categorical slots 1-3 of the validated dataviz palette, in fixed order.
 SERIES_COLORS = ['#2a78d6', '#eb6834', '#1baf7a']

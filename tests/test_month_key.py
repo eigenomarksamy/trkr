@@ -3,12 +3,12 @@ from datetime import date
 import pytest
 
 from src.market_mngr import MarketData
-from src.portfolio_mngr import convert_date_to_short_str, history_key_date
+from src.months import convert_date_to_short_str, history_key_date
 
 COPIES = [convert_date_to_short_str, MarketData.convert_date_to_short_str]
 
 
-@pytest.mark.parametrize('convert', COPIES, ids=['portfolio_mngr', 'market_mngr'])
+@pytest.mark.parametrize('convert', COPIES, ids=['months', 'market_mngr'])
 @pytest.mark.parametrize(
     'kwargs, key',
     [

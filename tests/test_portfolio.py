@@ -223,10 +223,11 @@ def test_spending_history_sums_buys_per_month_and_ignores_sells():
     assert portfolio.compute_spending_history() == pytest.approx(
         {'jan24': 202, 'feb24': 0, 'mar24': 161.6}
     )
-    # It sorts the shared transactions list in place.
+    # It leaves the shared transactions list in its order. It used to sort it in place, which
+    # the HTML report's transactions page relied on: run.py now sorts that list itself.
     assert [t.date for t in portfolio.transactions.get()] == [
-        '2024-01-10',
         '2024-03-20',
+        '2024-01-10',
         '2024-03-25',
     ]
 

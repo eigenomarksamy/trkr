@@ -9,6 +9,7 @@ from typing import Optional, Tuple, Union
 
 from src.cfg_mngr import CfgManager, ConfigMapUri, Directories, PositionsCfg, create_cfg
 from src.csv_mngr import CsvMngr, write_csv_lazy, write_markdown_grid, write_markdown_table
+from src.ledger import in_date_order
 from src.log_mngr import LogManager
 from src.market_mngr import (
     Interval,
@@ -207,7 +208,8 @@ def write_report(
         def_currency=cfg.get_param(ConfigMapUri.DEFAULT_CURRENCY),
         figs_paths_stocks=portfolio_run.figs_paths_stocks[::-1],
         figs_paths_stats=portfolio_run.figs_paths_stats,
-        transactions_list=portfolio_run.transactions.get(),
+        # The report lists the trades by date, as the money math walks them.
+        transactions_list=in_date_order(portfolio_run.transactions.get()),
         historical_valuation=portfolio_run.historical_valuation,
         req_path=f'{directories.base_dir}report.html',
         sub_dir=f'{directories.generated_dir}',

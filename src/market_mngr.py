@@ -7,6 +7,7 @@ from typing import Optional, Tuple, Union
 import yfinance as yf
 
 from src.csv_mngr import CsvMngr
+from src.currency import NoCurrency, conversion, convert_history, convert_price
 from src.sheets_mngr import get_google_sheet
 
 
@@ -162,15 +163,6 @@ class MarketDataGoogleFull(MarketDataGoogle):
                     self.data_aligned[elm][date]['currency'] = 'USD'
 
 
-# Yahoo quotes some listings in a minor unit, such as most London listings in pence.
-MINOR_UNITS = {'GBp': ('GBP', 100), 'GBX': ('GBP', 100), 'ZAc': ('ZAR', 100), 'ILA': ('ILS', 100)}
-
-
-def exchange_rate_ticker(currency: str, req_currency: str) -> str:
-    """The Yahoo ticker whose price is one unit of currency in req_currency."""
-    return f'{currency}{req_currency}=X'
-
-
 class MarketDataYahoo(MarketData):
     def __init__(
         self,
@@ -249,32 +241,33 @@ class MarketDataYahoo(MarketData):
             self.history[ticker].setdefault(today_key, self.current_price[ticker])
 
     def convert_currencies(self, req_currency: str) -> None:
-        """Converts each ticker's prices with the exchange rate of its own currency.
+        """Converts each ticker's prices into req_currency, by src/currency.py's method.
 
-        The rates are fetched as needed. History is converted with the rate's close for the
-        same key, or with the current rate when the rate has none.
+        The pairs it converts with are fetched as needed.
         """
         req_currency = req_currency.upper()
         for ticker in self.tickers:
-            currency, units = MINOR_UNITS.get(
-                self.currency[ticker], (self.currency[ticker].upper(), 1)
-            )
-            if currency == 'NA':
+            try:
+                plan = conversion(self.currency[ticker], req_currency)
+            except NoCurrency:
                 print(f'Yahoo gave no currency for {ticker}, so it cannot be converted.')
-                raise Exception('503')
-            if currency == req_currency:
-                if units == 1:
-                    continue
+                raise Exception('503') from None
+            if plan.changes_nothing:
+                continue
+            if plan.rate_ticker is None:
                 rate_now, rates = 1, {}
             else:
-                rate_ticker = exchange_rate_ticker(currency, req_currency)
-                if rate_ticker not in self.history:
-                    self.fetch(rate_ticker)
-                rate_now, rates = self.current_price[rate_ticker], self.history[rate_ticker]
-            self.current_price[ticker] *= rate_now / units
+                if plan.rate_ticker not in self.history:
+                    self.fetch(plan.rate_ticker)
+                rate_now = self.current_price[plan.rate_ticker]
+                rates = self.history[plan.rate_ticker]
+            self.current_price[ticker] = convert_price(
+                self.current_price[ticker], rate_now, plan.units
+            )
             self.currency[ticker] = req_currency
-            for d in self.history[ticker]:
-                self.history[ticker][d] *= rates.get(d, rate_now) / units
+            self.history[ticker] = convert_history(
+                self.history[ticker], rates, rate_now, plan.units
+            )
 
     def fetch_history(self) -> dict:
         return self.history

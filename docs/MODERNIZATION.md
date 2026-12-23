@@ -166,7 +166,7 @@ Ordered by impact. Line numbers are as of commit `c1d28fe`.
 ## Phase 2: Structure and cleanup (behaviour-preserving, guarded by Phase 0 tests)
 
 - [ ] Delete dead code: `MarketDataGoogle*`, `MarketReader`, `fetch_histories`, `use_market_google`, `execute_yahoo_finance`, unused parts of `Sheets`, `src/market_tester.py`, unused `TransType`, `Transactions.prepend` (only tests use it since `merge_positions`), and `plot_pie`/`plot_bar` in `plot_mngr.py`.
-- [ ] A single month-key helper instead of two copies of `convert_date_to_short_str`. They already differ when called with no arguments: the `portfolio_mngr` copy returns `None`, the `market_mngr` copy `''` (`tests/test_month_key.py`).
+- [ ] A single month-key helper instead of two copies of `convert_date_to_short_str`. They already differ when called with no arguments: the `months` copy (`src/months.py`, moved from `portfolio_mngr` by X12) returns `None`, the `market_mngr` copy `''` (`tests/test_month_key.py`).
 - [ ] `Transaction` becomes a `@dataclass`; remove the `__dict__` method; `Transactions.get()` stops exposing the mutable internal list.
 - [ ] Config becomes typed dataclasses with validation and clear error messages (same YAML schema). Use `pathlib.Path` for every directory, which removes the trailing-slash requirement.
 - [ ] A real exception hierarchy (`TrkrError` → `NoNetworkError`, `UnsupportedConfigError`, …), mapped to exit codes in one place. `get_exit_status` (`src/utils.py`, bug 4) is that place for now.
@@ -613,9 +613,9 @@ The gaps, each now an item in this plan:
 
 ### X12: Tested calculation core (needs X1) · l
 
-- [ ] Separate the ledger, positions, cost basis (with the method stated explicitly), performance and currency conversion.
+- [x] Separate the ledger, positions, cost basis (with the method stated explicitly), performance and currency conversion.
   - [x] The ledger, `src/ledger.py`: the trades by date, each converted at its own `ex_rate`. The cost basis, `src/cost_basis.py`: average cost. The positions, `src/holdings.py`, named holdings since the opening positions are rows of the ledger: each symbol's trades through its cost basis. Each states its method in its docstring, and `Portfolio.calculate` prices what they give it, with the same figures as before. 2026-12-23.
-  - [ ] Performance and currency conversion.
+  - [x] The performance, `src/performance.py`: worth and profit, the average returns, monthly spending, entry points and the month-end valuation. The currency conversion, `src/currency.py`: each currency with its own pair, minor units, and each close at its pair's close with the same key; `MarketDataYahoo` fetches the pairs. Each states its method in its docstring, with the same figures as before. The month keys moved to `src/months.py` with them, and the performance leaves the list of trades in its order, so `run.py` sorts the report's transactions page itself. 2026-12-23.
 - [ ] Test each against independently checked reference examples.
 - [ ] Splits and adjusted prices (X1, gap 4): a split recorded in the ledger, or the trades' quantities and prices adjusted to match the prices, so a split after a buy changes neither the value nor the cost. State whether past values use adjusted or as-traded closes.
 - Done when: each of the five is its own part with its method written down, and each has tests against reference examples worked out independently of trkr (by hand or with another tool), passing in `pytest`.

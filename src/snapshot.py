@@ -13,7 +13,8 @@ from datetime import datetime
 from typing import Any, Optional
 
 from src.cfg_mngr import CfgManager, ConfigMapUri
-from src.portfolio_mngr import HOLDING_COLUMNS, history_key_date
+from src.months import history_key_date
+from src.portfolio_mngr import HOLDING_COLUMNS
 
 SCHEMA = 'trkr-snapshot'
 # Bump on a change that a reader of the old shape would get wrong, and update web/src/snapshot.ts.

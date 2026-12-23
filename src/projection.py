@@ -4,7 +4,7 @@ from typing import Optional, Union
 
 from dateutil.relativedelta import relativedelta
 
-from src.portfolio_mngr import convert_date_to_short_str
+from src.months import convert_date_to_short_str
 
 # Ported from the owner's C++ networth_projection tool. Percentages are whole
 # numbers (7 means 7%), as there.

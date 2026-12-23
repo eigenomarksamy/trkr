@@ -1,8 +1,7 @@
-from datetime import date, datetime
+from datetime import datetime
 from typing import Tuple
 
-from dateutil.relativedelta import relativedelta
-
+from src import performance
 from src.holdings import holdings
 from src.transactions import Transactions
 
@@ -32,6 +31,14 @@ HOLDING_COLUMNS = [
 
 
 class Portfolio:
+    """The CLI's figures, in the shapes its files, report and snapshot read.
+
+    The figures come from X12's parts, each with its method in its module: the ledger
+    (src/ledger.py), the cost basis (src/cost_basis.py), the holdings (src/holdings.py) and the
+    performance (src/performance.py). Prices are already in the default currency
+    (src/currency.py).
+    """
+
     def __init__(
         self, transactions: Transactions, market_data: dict, is_quiet: bool = False
     ) -> None:
@@ -56,26 +63,24 @@ class Portfolio:
         self.is_quiet = is_quiet
 
     def calculate(self) -> Tuple[dict, dict]:
-        # The ledger, the cost basis and the holdings are X12's parts, each with its method in
-        # its module. This prices what is still held.
         for symbol, held in holdings(self.transactions.get()).items():
             basis = held.basis
             self.total['realized_profit'] += basis.realized_profit
             if basis.quantity == 0:
                 continue
+            current_price = self.market_data[symbol]['price']
+            now = performance.worth(basis.quantity, basis.cost, current_price)
             holding = dict.fromkeys(HOLDING_COLUMNS, 0) | {
                 'exchange': held.exchange,
                 'amount': basis.quantity,
+                'value': now.value,
                 'spending': basis.cost,
+                'profit_net': now.profit,
+                'profit_percent': now.profit_percent,
+                'current_price': current_price,
+                'break_even_price': basis.break_even_price,
                 'realized_profit': basis.realized_profit,
             }
-            holding['current_price'] = self.market_data[symbol]['price']
-            holding['value'] = holding['amount'] * holding['current_price']
-            holding['break_even_price'] = basis.break_even_price
-            holding['profit_net'] = holding['value'] - holding['spending']
-            holding['profit_percent'] = (
-                holding['profit_net'] / holding['spending'] * 100 if holding['spending'] != 0 else 0
-            )
             for target, factor in PRICE_TARGETS.items():
                 holding[target] = holding['break_even_price'] * factor
             self.portfolio[symbol] = holding
@@ -95,29 +100,23 @@ class Portfolio:
                 for pp in self.portfolio[p]:
                     print(f'\t{pp}: {self.portfolio[p][pp]}')
         self.total['profit_net'] = self.total['value'] - self.total['spending']
-        self.total['profit_percent'] = (
-            (self.total['profit_net'] / self.total['spending']) * 100
-            if self.total['spending'] != 0
-            else 0
+        self.total['profit_percent'] = performance.profit_percent(
+            self.total['profit_net'], self.total['spending']
         )
         self.total['cash_out'] = self.total['value'] * 0.95
-        transaction_dates = [
-            datetime.strptime(transaction.__dict__()['date'], '%Y-%m-%d')
-            for transaction in self.transactions.get()
-        ]
-        if transaction_dates:
-            min_date = min(transaction_dates)
-            max_date = datetime.today()
-            self.total['time_interval_days'] = (max_date - min_date).days
-            self.total['time_interval_months'] = self.total['time_interval_days'] / 30
-            self.total['time_interval_years'] = self.total['time_interval_days'] / 365
-
-        if self.total['time_interval_days'] > 0:
-            self.total['avg_day_roi'] = (
-                self.total['profit_percent'] / self.total['time_interval_days']
+        trades = self.transactions.get()
+        if trades:
+            returns = performance.average_returns(
+                self.total['profit_percent'],
+                min(datetime.strptime(trade.date, '%Y-%m-%d') for trade in trades).date(),
+                datetime.today().date(),
             )
-            self.total['avg_month_roi'] = self.total['avg_day_roi'] * 30
-            self.total['avg_year_roi'] = self.total['avg_day_roi'] * 365
+            self.total['time_interval_days'] = returns.days
+            self.total['time_interval_months'] = returns.months
+            self.total['time_interval_years'] = returns.years
+            self.total['avg_day_roi'] = returns.per_day
+            self.total['avg_month_roi'] = returns.per_month
+            self.total['avg_year_roi'] = returns.per_year
 
         if not self.is_quiet:
             print('Portfolio:')
@@ -126,85 +125,16 @@ class Portfolio:
         return self.portfolio, self.total
 
     def compute_spending_history(self) -> dict:
-        ret_dict = {}
-        loc_trans = self.transactions.get()
-        loc_trans.sort(key=lambda x: x.__dict__()['date'])
-        first_date = datetime.strptime(loc_trans[0].__dict__()['date'], '%Y-%m-%d').date()
-        last_date = datetime.strptime(loc_trans[-1].__dict__()['date'], '%Y-%m-%d').date()
-        # Step over month starts, or a last day of the month earlier than the first is skipped.
-        date_tmp = first_date.replace(day=1)
-        while date_tmp <= last_date:
-            month_transactions = []
-            ret_dict[convert_date_to_short_str(date=date_tmp)] = 0
-            month_transactions = self.transactions.get_transactions_month(date_tmp)
-            for transaction in month_transactions:
-                if transaction['type'] == 'buy':
-                    spending = (
-                        transaction['price'] * transaction['quantity']
-                        + transaction['fees']
-                        + transaction['ex_fees']
-                    ) / transaction['ex_rate']
-                    ret_dict[convert_date_to_short_str(date=date_tmp)] += spending
-            date_tmp += relativedelta(months=1)
-        return ret_dict
+        return performance.monthly_spending(self.transactions.get())
 
     def get_entry_points_months(self) -> dict:
-        entry_points = {}
-        loc_trans = self.transactions.get()
-        loc_trans.sort(key=lambda x: x.__dict__()['date'])
-        for transaction in loc_trans:
-            transaction = transaction.__dict__()
-            if transaction['symbol'] not in entry_points and transaction['type'] == 'buy':
-                entry_points[transaction['symbol']] = convert_date_to_short_str(
-                    date=datetime.strptime(transaction['date'], '%Y-%m-%d').date()
-                )
-        return entry_points
+        return performance.entry_points(self.transactions.get())
 
     def compute_historical_valuation(self, historical_dict: dict) -> dict:
-        """The market value of the holdings at the end of each month, up to this month.
-
-        A month is priced at its last close in historical_dict, which is keyed by month (lite)
-        or by day (full). A month without a close takes the close before it, or else today's
-        price.
-        """
-        month_closes = {
-            symbol: {
-                convert_date_to_short_str(date=history_key_date(key)): point['price']
-                for key, point in history.items()
-            }
-            for symbol, history in historical_dict.items()
-        }
-        ret_data = {}
-        loc_trans = self.transactions.get()
-        loc_trans.sort(key=lambda x: x.__dict__()['date'])
-        held = {}
-        last_close = {}
-        next_trade = 0
-        date_itr = datetime.strptime(loc_trans[0].date, '%Y-%m-%d').date().replace(day=1)
-        while date_itr <= datetime.today().date():
-            month = convert_date_to_short_str(date=date_itr)
-            month_end = (date_itr + relativedelta(months=1, days=-1)).strftime('%Y-%m-%d')
-            while next_trade < len(loc_trans) and loc_trans[next_trade].date <= month_end:
-                trade = loc_trans[next_trade]
-                if trade.type == 'buy':
-                    held[trade.symbol] = held.get(trade.symbol, 0) + trade.quantity
-                elif trade.type == 'sell':
-                    held[trade.symbol] = held.get(trade.symbol, 0) - trade.quantity
-                next_trade += 1
-            for symbol, closes in month_closes.items():
-                if month in closes:
-                    last_close[symbol] = closes[month]
-            ret_data[month] = sum(
-                quantity
-                * (
-                    last_close[symbol]
-                    if symbol in last_close
-                    else self.market_data[symbol]['price']
-                )
-                for symbol, quantity in held.items()
-            )
-            date_itr += relativedelta(months=1)
-        return ret_data
+        """The market value of the holdings at the end of each month, up to this month."""
+        return performance.month_end_valuation(
+            self.transactions.get(), historical_dict, self.market_data, datetime.today().date()
+        )
 
     def convert_dicts_to_lists(self) -> Tuple[list, list, list, list, list, list]:
         spending_list = []
@@ -231,51 +161,3 @@ class Portfolio:
             pp_list,
             months_list,
         )
-
-
-def history_key_date(key: str) -> date:
-    """The day a price-history key stands for.
-
-    Full (daily) history is keyed YYYY-MM-DD. Lite history is keyed by month keys like 'jan24',
-    which stand for the 1st of their month.
-    """
-    try:
-        return datetime.strptime(key, '%Y-%m-%d').date()
-    except ValueError:
-        month = [convert_date_to_short_str(month=m) for m in range(1, 13)].index(key[:3]) + 1
-        return date(2000 + int(key[3:]), month, 1)
-
-
-def convert_date_to_short_str(**kwargs) -> str:
-    months = [
-        'January',
-        'February',
-        'March',
-        'April',
-        'May',
-        'June',
-        'July',
-        'August',
-        'September',
-        'October',
-        'November',
-        'December',
-    ]
-    month = kwargs.get('month', None)
-    year = kwargs.get('year', None)
-    date = kwargs.get('date', None)
-    if month is not None and (month < 1 or month > 12):
-        return ''
-    if month is None and year is None:
-        if date is not None:
-            month = date.month
-            year = date.year
-            if month < 1 or month > 12:
-                return ''
-            return months[month - 1][:3].lower() + str(year)[2:]
-    elif month is not None and year is None:
-        return months[month - 1][:3].lower()
-    elif month is None and year is not None:
-        return str(year)[2:]
-    else:
-        return months[month - 1][:3].lower() + str(year)[2:]
