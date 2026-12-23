@@ -1,10 +1,10 @@
-import math
 from datetime import date, datetime
 from typing import Tuple
 
 from dateutil.relativedelta import relativedelta
 
-from src.transactions import Transactions, input_error
+from src.holdings import holdings
+from src.transactions import Transactions
 
 # Price target -> multiple of the break-even price.
 PRICE_TARGETS = {
@@ -56,52 +56,22 @@ class Portfolio:
         self.is_quiet = is_quiet
 
     def calculate(self) -> Tuple[dict, dict]:
-        symbols_dict = {}
-        # Average cost depends on the order of the trades, so walk them by date. The sort is
-        # stable: trades on the same day keep their order in the sheet.
-        for transaction in sorted(self.transactions.get(), key=lambda t: t.date):
-            transaction = transaction.__dict__()
-            if transaction['symbol'] not in symbols_dict:
-                symbols_dict[transaction['symbol']] = dict.fromkeys(HOLDING_COLUMNS, 0) | {
-                    'exchange': f'{transaction["exchange"]}'
-                }
-            holding = symbols_dict[transaction['symbol']]
-            if transaction['type'] == 'buy':
-                holding['amount'] += transaction['quantity']
-                holding['spending'] += (
-                    transaction['price'] * transaction['quantity']
-                    + transaction['fees']
-                    + transaction['ex_fees']
-                ) / transaction['ex_rate']
-            elif transaction['type'] == 'sell':
-                held = holding['amount']
-                # Selling all of 0.1 + 0.2 bought sells 0.3, which is not quite the sum.
-                if math.isclose(transaction['quantity'], held, rel_tol=1e-9):
-                    cost = holding['spending']
-                    holding['amount'] = 0
-                elif transaction['quantity'] < held:
-                    cost = holding['spending'] * transaction['quantity'] / held
-                    holding['amount'] -= transaction['quantity']
-                else:
-                    raise input_error(
-                        f'the sell of {transaction["quantity"]} {transaction["symbol"]} '
-                        + f'on {transaction["date"]} is more than the {held} held.'
-                    )
-                holding['spending'] -= cost
-                proceeds = (
-                    transaction['price'] * transaction['quantity']
-                    - transaction['fees']
-                    - transaction['ex_fees']
-                ) / transaction['ex_rate']
-                holding['realized_profit'] += proceeds - cost
-
-        for symbol, holding in symbols_dict.items():
-            self.total['realized_profit'] += holding['realized_profit']
-            if holding['amount'] == 0:
+        # The ledger, the cost basis and the holdings are X12's parts, each with its method in
+        # its module. This prices what is still held.
+        for symbol, held in holdings(self.transactions.get()).items():
+            basis = held.basis
+            self.total['realized_profit'] += basis.realized_profit
+            if basis.quantity == 0:
                 continue
+            holding = dict.fromkeys(HOLDING_COLUMNS, 0) | {
+                'exchange': held.exchange,
+                'amount': basis.quantity,
+                'spending': basis.cost,
+                'realized_profit': basis.realized_profit,
+            }
             holding['current_price'] = self.market_data[symbol]['price']
             holding['value'] = holding['amount'] * holding['current_price']
-            holding['break_even_price'] = holding['spending'] / holding['amount']
+            holding['break_even_price'] = basis.break_even_price
             holding['profit_net'] = holding['value'] - holding['spending']
             holding['profit_percent'] = (
                 holding['profit_net'] / holding['spending'] * 100 if holding['spending'] != 0 else 0
