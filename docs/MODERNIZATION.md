@@ -476,6 +476,7 @@ Pricing a typed portfolio needs Yahoo, which the browser can't call (no CORS) an
 
 ### W9: Setup wizard (owner's call) · tbd
 
+- **Needs:** the sheet generator ("Feature: sheet generator"), which has no ticket yet.
 - [ ] The sheet generator's questions as a multi-step form that ends with the files and the YAML as downloads. Ticker search needs `yf.Search`, so the Worker would proxy Yahoo's search (see W23). Same rows as `trkr init`, checked by shared fixtures.
 
 <a id="w10"></a>
